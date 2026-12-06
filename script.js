@@ -149,7 +149,7 @@ function makeCard(character, index) {
 
   const symbol = document.createElement("span");
   symbol.className = "card-symbol";
-  symbol.textContent = "✳";
+  symbol.textContent = "O.A.";
   art.appendChild(symbol);
 
   const meta = document.createElement("div");
@@ -169,7 +169,7 @@ function makeCard(character, index) {
   description.textContent = safeText(character.description, "This record contains no summary.");
   const open = document.createElement("div");
   open.className = "card-open";
-  open.innerHTML = "<span>OPEN EXHIBITION FILE</span><span>↗</span>";
+  open.innerHTML = "<span>OPEN EXHIBITION FILE</span>";
 
   button.append(art, meta, reading, description, open);
   button.addEventListener("click", () => openCharacter(character));

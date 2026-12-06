@@ -61,7 +61,7 @@ main { position: relative; z-index: 1; min-height: calc(100vh - 112px); }
 .home-emblem { position: absolute; z-index: 1; width: min(66vw, 650px); aspect-ratio: 1; border: 1px solid rgba(156,128,85,.09); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; pointer-events: none; animation: slowRotate 80s linear infinite; }
 .home-emblem:before, .home-emblem:after { content: ""; position: absolute; inset: 7%; border: 1px solid rgba(156,128,85,.11); transform: rotate(45deg); }
 .home-emblem:after { inset: 18%; transform: rotate(22.5deg); border-style: dashed; }
-.emblem-inner { color: rgba(188,151,98,.11); font-size: 180px; }
+.emblem-inner { color: rgba(188,151,98,.11); font-size: 110px; letter-spacing: .08em; }
 .emblem-caption { position: absolute; bottom: 12%; font: 8px var(--mono); letter-spacing: .35em; color: rgba(188,151,98,.28); }
 @keyframes slowRotate { to { rotate: 360deg; } }
 .home-orbit { position: absolute; border: 1px solid rgba(156,128,85,.12); transform: rotate(45deg); pointer-events: none; }
@@ -109,12 +109,12 @@ main { position: relative; z-index: 1; min-height: calc(100vh - 112px); }
 @keyframes cardReveal { from { opacity: 0; transform: translateY(22px) rotate(.8deg); } to { opacity: 1; transform: none; } }
 .card-art { position: relative; aspect-ratio: .78; overflow: hidden; background: linear-gradient(145deg,#272019,#100e0d 60%,#211711); border: 1px solid rgba(156,128,85,.35); clip-path: polygon(0 0, 91% 0, 100% 8%, 100% 100%, 9% 100%, 0 92%); }
 .card-art::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(191,158,106,.24); z-index: 2; pointer-events: none; }
-.card-art::after { content: "✳"; position: absolute; left: 50%; top: 48%; transform: translate(-50%,-50%); color: rgba(195,161,106,.28); font-size: 75px; z-index: 0; }
+.card-art::after { content: "O.A."; position: absolute; left: 50%; top: 48%; transform: translate(-50%,-50%); color: rgba(195,161,106,.28); font-size: 34px; letter-spacing: .18em; z-index: 0; }
 .card-art img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 1; filter: saturate(.72) contrast(1.05); transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .7s; }
 .character-card:hover .card-art img { transform: scale(1.07); filter: saturate(1) contrast(1.08); }
 .card-art .placeholder-word { position: absolute; z-index: 1; bottom: 19%; width: 100%; text-align: center; font: 8px var(--mono); letter-spacing: .2em; color: rgba(213,200,174,.38); }
 .card-art .card-index { position: absolute; z-index: 3; top: 17px; left: 17px; color: var(--ivory); font: 8px var(--mono); letter-spacing: .12em; }
-.card-art .card-symbol { position: absolute; z-index: 3; bottom: 16px; right: 18px; color: var(--gold); font-size: 18px; }
+.card-art .card-symbol { position: absolute; z-index: 3; bottom: 16px; right: 18px; color: var(--gold); font-size: 10px; letter-spacing: .14em; }
 .card-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-top: 14px; }
 .card-name { font: 500 24px/1 var(--serif); letter-spacing: .025em; color: var(--ivory); }
 .card-color { width: 7px; height: 7px; transform: rotate(45deg); flex: 0 0 auto; background: var(--card-color); box-shadow: 0 0 10px var(--card-color); }
@@ -149,7 +149,7 @@ main { position: relative; z-index: 1; min-height: calc(100vh - 112px); }
 .portrait-image-wrap img { display: none; width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
 .portrait-image-wrap img.loaded { display: block; }
 .portrait-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; color: rgba(213,200,174,.38); font: 8px/1.8 var(--mono); letter-spacing: .2em; text-align: center; }
-.placeholder-sigil { font-size: 90px; color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.placeholder-sigil { font-size: 40px; letter-spacing: .14em; color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .portrait-caption { display: flex; justify-content: space-between; padding: 13px 3px 2px; color: #897b68; font: 7px var(--mono); letter-spacing: .1em; }
 .portrait-caption b { color: var(--ivory); font-weight: 400; }
 .portrait-under-note { color: #6f6457; font: 7px/1.7 var(--mono); letter-spacing: .1em; margin: 15px 0 25px; }
