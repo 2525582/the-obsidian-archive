@@ -6,60 +6,34 @@
 
 const collections = [
   {
-    id: "OA-0001",
-    name: "The Silent Room",
-    category: "PLACE",
-    image: "",
-    description: "A place remembered in fragments. The available record contains no reliable account of its first discovery.",
+    id: "001",
+    name: "SAIONJI SHIORI",
+    category: "SPECIMEN",
+    image: "images/shiori.jpg",
+    description: "The perfectionist heiress of the Saionji family. A flawless young lady who believes there is nothing she cannot accomplish — and the devoted rival of Hanazono Ibara.",
     fields: [
-      { label: "ORIGIN", value: "Unverified location" },
-      { label: "DISCOVERED", value: "— / — / —" },
-      { label: "SIGNIFICANCE", value: "Personal collection" }
+      { label: "READING", value: "西園寺 詩織（さいおんじ しおり）" },
+      { label: "THEME COLOR", value: "#A83242" },
+      { label: "ROLE", value: "THE PERFECTIONIST" },
+      { label: "QUOTE", value: "「わたくしに不可能など、あるはずがありませんわ。」" }
     ],
-    tags: ["SILENT", "LOCATION", "FRAGMENT"],
-    note: "The room appears larger in photographs than it does in memory."
+    tags: ["PERFECTIONIST", "HEIRESS", "RIVAL"],
+    note: "Her record is always complete. She would accept nothing less."
   },
   {
-    id: "OA-0002",
-    name: "Glass Reliquary",
-    category: "OBJECT",
-    image: "",
-    description: "An object retained for its unusual form and the story attached to its acquisition. Its classification remains provisional.",
+    id: "002",
+    name: "HANAZONO IBARA",
+    category: "SPECIMEN",
+    image: "images/ibara.jpg",
+    description: "A beautiful young man of the Hanazono family, with long golden hair and a large black ribbon — his late mother's keepsake. A proud narcissist who cries 'Oh Beautiful!!!!', yet never looks down on anyone.",
     fields: [
-      { label: "MATERIAL", value: "Unknown / reflective" },
-      { label: "ACQUIRED", value: "— / — / —" },
-      { label: "CONDITION", value: "Preserved" }
+      { label: "READING", value: "華園 棘薔薇（はなぞの いばら）" },
+      { label: "THEME COLOR", value: "#8E354B" },
+      { label: "ROLE", value: "THE ENIGMA" },
+      { label: "QUOTE", value: "「ねえ、ボクのことをもっと知りたい？」" }
     ],
-    tags: ["OBJECT", "RARE", "PRESERVED"],
-    note: "Do not confuse the reflection with the object itself."
-  },
-  {
-    id: "OA-0003",
-    name: "Unwritten Signal",
-    category: "MEDIA",
-    image: "",
-    description: "A sound, image, or other piece of media that resists ordinary description. Replace this sample text with your own record.",
-    fields: [
-      { label: "FORMAT", value: "Digital" },
-      { label: "CREATOR", value: "Unknown" },
-      { label: "PERSONAL RATING", value: "Unmeasured" }
-    ],
-    tags: ["SIGNAL", "MEDIA", "UNRESOLVED"],
-    note: "The signal was not present in the original file."
-  },
-  {
-    id: "OA-0004",
-    name: "Nocturne Specimen",
-    category: "ART",
-    image: "",
-    description: "A visual record preserved for its atmosphere, composition, or emotional significance.",
-    fields: [
-      { label: "MEDIUM", value: "Visual work" },
-      { label: "DATE", value: "Undocumented" },
-      { label: "COLLECTION", value: "Private" }
-    ],
-    tags: ["ARTWORK", "NIGHT", "STUDY"],
-    note: "A beautiful anomaly is still an anomaly."
+    tags: ["ENIGMA", "NARCISSIST", "RIVAL"],
+    note: "The large black ribbon is a keepsake of his late mother. He cannot tie it properly himself."
   }
 ];
 
