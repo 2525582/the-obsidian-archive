@@ -1,293 +1,275 @@
-/*
-  THE OBSIDIAN ARCHIVE
-  Character data is managed in the `characters` array below.
-  To add a character, copy one object and edit its values.
-  Image paths can point to files inside the images/ folder.
-*/
+/* ==========================================================
+   THE OBSIDIAN ARCHIVE
+   Edit the collections array below to manage your records.
+   Images: place files in /images and use "images/filename.jpg".
+   ========================================================== */
 
-const characters = [
+const collections = [
   {
-    id: "001",
-    name: "SAIONJI SHIORI",
-    reading: "西園寺 詩織 / さいおんじ しおり",
-    color: "#a83242",
-    image: "images/shiori.jpg",
-    quote: "「わたくしに不可能など、あるはずがありませんわ。」",
-    appearance: "Glossy hair and finely composed features. She favours attire that carries unmistakable refinement and poise.",
-    personality: "Proud and uncompromising, a perfectionist who hates to lose — and who never spares the effort required to win.",
-    history: "Born heiress to the prestigious Saionji family. From childhood she was expected to be first-class in manners, learning, and every field, and she met that expectation through countless hours of effort. Others see a born-perfect heiress; in private, she hides a fiercely competitive side she shows to no one.",
-    abilities: "Highly capable across academics, the arts, etiquette, and strategic thinking. Her greatest strengths are observation and analysis — she notices the smallest changes and habits in others. The skill she built through effort is her greatest weapon.",
-    likes: "Black tea, reading, the moment effort is rewarded.",
-    dislikes: "Compromise, discourtesy, losing.",
-    relationships: "Rivals with HANAZONO IBARA, each keenly aware of the other. She is often thrown off by Ibara's free-spirited, elusive behaviour, and the two argue whenever they meet — yet she acknowledges Ibara's talent and ability more than anyone, and refuses ever to lose to him.",
-    description: "THE PERFECTIONIST — the heiress who made perfection by effort.",
-    status: "PRESERVED"
+    id: "OA-0001",
+    name: "The Silent Room",
+    category: "PLACE",
+    image: "",
+    description: "A place remembered in fragments. The available record contains no reliable account of its first discovery.",
+    fields: [
+      { label: "ORIGIN", value: "Unverified location" },
+      { label: "DISCOVERED", value: "— / — / —" },
+      { label: "SIGNIFICANCE", value: "Personal collection" }
+    ],
+    tags: ["SILENT", "LOCATION", "FRAGMENT"],
+    note: "The room appears larger in photographs than it does in memory."
   },
   {
-    id: "002",
-    name: "HANAZONO IBARA",
-    reading: "華園 棘薔薇 / はなぞの いばら",
-    color: "#8e354b",
-    image: "images/ibara.jpg",
-    quote: "「ねえ、ボクのことをもっと知りたい？」",
-    appearance: "Long golden hair falling nearly to his waist, with a large black ribbon tied at the back of his head. He wears a black school uniform. A strikingly beautiful, androgynous face.",
-    personality: "A narcissist with absolute confidence in his own beauty, given to theatrical reactions and crying \"Oh Beautiful!!!!\" in his own distinctive English. Yet he never looks down on others: he praises beautiful things and hardworking people without reserve, and cannot leave someone in trouble alone. Expressive and easily delighted by praise, free-spirited and unhurried — and especially fond of teasing Shiori.",
-    history: "Male, 17 years old, born September 5, 173 cm. Born into the Hanazono family and the centre of attention since childhood. The black ribbon is a keepsake of his late mother, who had wanted a daughter and raised him as a girl, letting his hair grow long. He is hopeless at tying the ribbon himself — it always comes out crooked and slips loose — and is secretly moved when someone else ties it neatly, though he hates admitting it. He will never replace it; it is his greatest treasure. Tired of being judged only on looks and behaviour, he believes his worth is not for others to decide, and quietly keeps polishing his own talents out of sight.",
-    abilities: "Excellent insight and intuition; he reads other people's minds and the mood of a room with ease. Imaginative and adaptable, he solves problems in unexpected ways and turns his hand flexibly to things he has never tried before.",
-    likes: "Sweet treats, pretty accessories, time at his own pace, interesting people, teasing Shiori.",
-    dislikes: "Being tied down, boring time, being judged by looks alone, having his wishes ignored.",
-    relationships: "Rivals with SAIONJI SHIORI, neither yielding an inch. He finds the perfectionist, ever-serious Shiori amusing and often provokes her on purpose — yet he rates her hardworking side and her ability highly, and understands her competitive nature better than anyone.",
-    description: "THE ENIGMA — the beautiful one who answers to no one's measure.",
-    status: "PRESERVED"
+    id: "OA-0002",
+    name: "Glass Reliquary",
+    category: "OBJECT",
+    image: "",
+    description: "An object retained for its unusual form and the story attached to its acquisition. Its classification remains provisional.",
+    fields: [
+      { label: "MATERIAL", value: "Unknown / reflective" },
+      { label: "ACQUIRED", value: "— / — / —" },
+      { label: "CONDITION", value: "Preserved" }
+    ],
+    tags: ["OBJECT", "RARE", "PRESERVED"],
+    note: "Do not confuse the reflection with the object itself."
+  },
+  {
+    id: "OA-0003",
+    name: "Unwritten Signal",
+    category: "MEDIA",
+    image: "",
+    description: "A sound, image, or other piece of media that resists ordinary description. Replace this sample text with your own record.",
+    fields: [
+      { label: "FORMAT", value: "Digital" },
+      { label: "CREATOR", value: "Unknown" },
+      { label: "PERSONAL RATING", value: "Unmeasured" }
+    ],
+    tags: ["SIGNAL", "MEDIA", "UNRESOLVED"],
+    note: "The signal was not present in the original file."
+  },
+  {
+    id: "OA-0004",
+    name: "Nocturne Specimen",
+    category: "ART",
+    image: "",
+    description: "A visual record preserved for its atmosphere, composition, or emotional significance.",
+    fields: [
+      { label: "MEDIUM", value: "Visual work" },
+      { label: "DATE", value: "Undocumented" },
+      { label: "COLLECTION", value: "Private" }
+    ],
+    tags: ["ARTWORK", "NIGHT", "STUDY"],
+    note: "A beautiful anomaly is still an anomaly."
   }
 ];
 
+const $ = (selector) => document.querySelector(selector);
 const screens = {
-  home: document.getElementById("home-screen"),
-  collection: document.getElementById("collection-screen"),
-  detail: document.getElementById("detail-screen")
+  home: $("#home-screen"),
+  index: $("#index-screen"),
+  detail: $("#detail-screen")
 };
-
-const grid = document.getElementById("character-grid");
-const searchInput = document.getElementById("character-search");
-const curtain = document.querySelector(".transition-curtain");
-const toast = document.getElementById("archive-toast");
-let currentScreen = "home";
-let currentCharacter = null;
-let toastTimer = null;
-let unlistedMode = false;
-
-const $ = (id) => document.getElementById(id);
-const safeText = (value, fallback = "No record available.") =>
-  value && String(value).trim() ? String(value) : fallback;
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
-}
+let currentRecordIndex = 0;
+let filteredRecords = [...collections];
+let transitionBusy = false;
 
 function updateClock() {
   const now = new Date();
-  const clock = $("collection-clock");
-  if (clock) clock.textContent = `LOCAL TIME / ${now.toLocaleTimeString("en-GB", { hour12: false })}`;
+  $("#clock").textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
+    .map(n => String(n).padStart(2, "0")).join(":");
 }
 setInterval(updateClock, 1000);
 updateClock();
-$("year").textContent = new Date().getFullYear();
 
-function setScreen(name, direction = "open") {
-  const oldScreen = screens[currentScreen];
-  const newScreen = screens[name];
-  if (!newScreen || currentScreen === name) return;
-
-  const enter = () => {
-    Object.values(screens).forEach((screen) => {
-      screen.classList.remove("is-active", "is-leaving");
-    });
-    newScreen.classList.add("is-active");
-    currentScreen = name;
-    window.scrollTo({ top: 0, behavior: "instant" });
-    curtain.classList.remove("active", "reverse");
-    if (direction === "return") curtain.classList.add("reverse");
-    else curtain.classList.add("active");
-    setTimeout(() => curtain.classList.remove("active", "reverse"), 900);
-  };
-
-  if (oldScreen) {
-    oldScreen.classList.add("is-leaving");
-    setTimeout(enter, 330);
-  } else {
-    enter();
-  }
-}
-
-function makeCard(character, index) {
-  const button = document.createElement("button");
-  button.className = "character-card";
-  button.type = "button";
-  button.style.animationDelay = `${Math.min(index * 75, 500)}ms`;
-  button.style.setProperty("--card-color", character.color || "#9C8055");
-  const art = document.createElement("div");
-  art.className = "card-art";
-  const number = document.createElement("span");
-  number.className = "card-index";
-  number.textContent = `NO. ${character.id || String(index + 1).padStart(3, "0")}`;
-  art.appendChild(number);
-
-  if (character.image) {
-    const img = document.createElement("img");
-    img.src = character.image;
-    img.alt = `${character.name} portrait`;
-    img.loading = "lazy";
-    img.onerror = () => img.remove();
-    art.appendChild(img);
-  } else {
-    const placeholder = document.createElement("span");
-    placeholder.className = "placeholder-word";
-    placeholder.textContent = "PORTRAIT / PENDING";
-    art.appendChild(placeholder);
-  }
-
-  const symbol = document.createElement("span");
-  symbol.className = "card-symbol";
-  symbol.textContent = "O.A.";
-  art.appendChild(symbol);
-
-  const meta = document.createElement("div");
-  meta.className = "card-meta";
-  const name = document.createElement("span");
-  name.className = "card-name";
-  name.textContent = character.name;
-  const color = document.createElement("i");
-  color.className = "card-color";
-  meta.append(name, color);
-
-  const reading = document.createElement("div");
-  reading.className = "card-reading";
-  reading.textContent = character.reading || "READING UNRECORDED";
-  const description = document.createElement("p");
-  description.className = "card-description";
-  description.textContent = safeText(character.description, "This record contains no summary.");
-  const open = document.createElement("div");
-  open.className = "card-open";
-  open.innerHTML = "<span>OPEN EXHIBITION FILE</span>";
-
-  button.append(art, meta, reading, description, open);
-  button.addEventListener("click", () => openCharacter(character));
-  return button;
-}
-
-function renderCollection(query = "") {
-  grid.innerHTML = "";
-  const normalized = query.trim().toLowerCase();
-  const visible = characters.filter((character) => {
-    if (unlistedMode && character.status !== "UNINDEXED") return false;
-    if (!unlistedMode && character.status === "UNINDEXED") return false;
-    const haystack = [character.name, character.reading, character.description, character.id].join(" ").toLowerCase();
-    return haystack.includes(normalized);
-  });
-
-  $("character-count").textContent = String(visible.length).padStart(2, "0");
-  if (!visible.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-state";
-    empty.textContent = unlistedMode
-      ? "NO UNLISTED RECORDS FOUND. / OR PERHAPS THEY HAVE MOVED."
-      : "NO MATCHING RECORDS. / THE ARCHIVE HAS NOT FORGOTTEN THIS ENTRY.";
-    grid.appendChild(empty);
-    return;
-  }
-  visible.forEach((character, index) => grid.appendChild(makeCard(character, index)));
-}
-
-function openCharacter(character) {
-  currentCharacter = character;
-  const accent = character.color || "#9C8055";
-  document.documentElement.style.setProperty("--accent", accent);
-  $("detail-id").textContent = character.id || "???";
-  $("portrait-number").textContent = `NO. ${character.id || "???"}`;
-  $("portrait-plate").textContent = character.id || "???";
-  $("portrait-name").textContent = character.name || "UNKNOWN";
-  $("detail-name").innerHTML = "";
-  const words = safeText(character.name, "UNKNOWN").split(" ");
-  const first = document.createElement("span");
-  first.textContent = words.shift() || "UNKNOWN";
-  const second = document.createElement("em");
-  second.textContent = words.join(" ");
-  $("detail-name").append(first, document.createElement("br"), second);
-  $("detail-reading").textContent = character.reading || "読み仮名 / UNRECORDED";
-  $("detail-quote").textContent = safeText(character.quote, "No statement has been archived.");
-  $("detail-color-code").textContent = accent.toUpperCase();
-  $("detail-color-swatch").style.background = accent;
-  $("record-status").textContent = `STATUS : ${character.status || "PRESERVED"}`;
-
-  const fields = ["appearance", "personality", "history", "abilities", "likes", "dislikes", "relationships"];
-  fields.forEach((field) => {
-    const element = $(`detail-${field}`);
-    const value = character[field];
-    const block = element.closest(".record-block, .mini-record");
-    if (block) block.hidden = !value || !String(value).trim();
-    element.textContent = value || "";
-  });
-
-  const image = $("detail-image");
-  const placeholder = $("portrait-placeholder");
-  image.classList.remove("loaded");
-  image.removeAttribute("src");
-  placeholder.style.display = "flex";
-  if (character.image) {
-    image.onload = () => {
-      image.classList.add("loaded");
-      placeholder.style.display = "none";
-    };
-    image.onerror = () => {
-      image.classList.remove("loaded");
-      placeholder.style.display = "flex";
-    };
-    image.src = character.image;
-  }
-  setScreen("detail", "open");
-  if (Math.random() < 0.38) {
-    setTimeout(() => {
-      $("glitch-note").classList.remove("show");
-      void $("glitch-note").offsetWidth;
-      $("glitch-note").classList.add("show");
-      document.body.classList.add("anomaly");
-      setTimeout(() => document.body.classList.remove("anomaly"), 450);
-    }, 1300 + Math.random() * 1700);
-  }
-}
-
-$("enter-archive").addEventListener("click", () => {
-  unlistedMode = false;
-  renderCollection(searchInput.value);
-  setScreen("collection", "open");
-  if (Math.random() < .5) setTimeout(() => showToast("A RECORD HAS BEEN REVISED."), 1700);
-});
-
-$("back-to-collection").addEventListener("click", () => {
-  unlistedMode = false;
-  renderCollection(searchInput.value);
-  setScreen("collection", "return");
-  if (Math.random() < .45) setTimeout(() => showToast("THE ARCHIVE HAS NOTICED YOUR RETURN."), 1000);
-});
-
-document.querySelectorAll("[data-go='home']").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    setScreen("home", "return");
-  });
-});
-
-searchInput.addEventListener("input", () => renderCollection(searchInput.value));
-
-$("show-unlisted").addEventListener("click", () => {
-  unlistedMode = !unlistedMode;
-  searchInput.value = "";
-  renderCollection();
-  showToast(unlistedMode ? "UNLISTED RECORDS EXPOSED." : "VISIBLE INDEX RESTORED.");
-  $("show-unlisted").textContent = unlistedMode ? "[ RETURN TO INDEX ]" : "[ VIEW UNLISTED ]";
-});
-
-// Small, irregular archival anomalies. They are deliberately subtle and never block controls.
-const anomalyMessages = [
-  "A PAGE HAS BEEN TURNED SOMEWHERE.",
-  "THIS RECORD HAS BEEN REVISED.",
-  "A ROOM HAS BEEN ADDED.",
-  "PLEASE DISREGARD THE PREVIOUS ENTRY.",
-  "YOU HAVE ALREADY VISITED THIS PAGE."
+const logs = [
+  "RECORDING INITIALIZED...",
+  "CHECKSUM VERIFIED // PARTIAL",
+  "AN UNLISTED OBJECT HAS BEEN DETECTED",
+  "ARCHIVE MEMORY: 98.7% AVAILABLE",
+  "PLEASE DISREGARD UNFAMILIAR ENTRIES",
+  "COLLECTION IS NEVER COMPLETE"
 ];
+let logIndex = 0;
 setInterval(() => {
-  if (document.hidden || currentScreen === "home" || Math.random() > .42) return;
-  const message = anomalyMessages[Math.floor(Math.random() * anomalyMessages.length)];
-  if (Math.random() > .55) {
-    document.body.classList.add("anomaly");
-    setTimeout(() => document.body.classList.remove("anomaly"), 420);
-  } else {
-    showToast(message);
+  logIndex = (logIndex + 1) % logs.length;
+  const log = $("#hero-log");
+  if (log) {
+    log.classList.remove("glitch");
+    void log.offsetWidth;
+    log.textContent = logs[logIndex];
+    log.classList.add("glitch");
   }
-}, 14500);
+  if (Math.random() > .7) $("#system-status").textContent = "SYSTEM " + (Math.random() > .5 ? "NOMINAL" : "OBSERVING");
+}, 4200);
 
-renderCollection();
+function showScreen(name) {
+  Object.values(screens).forEach(screen => screen.classList.remove("active", "screen-enter"));
+  screens[name].classList.add("active", "screen-enter");
+  window.scrollTo({ top: 0, behavior: "instant" });
+  $("#floating-menu").classList.remove("open");
+  $("#floating-menu").setAttribute("aria-hidden", "true");
+}
+
+function transitionTo(name, label, callback) {
+  if (transitionBusy) return;
+  transitionBusy = true;
+  const layer = $("#transition-layer");
+  $("#transition-label").textContent = label;
+  layer.className = "transition-layer active";
+  window.setTimeout(() => {
+    callback();
+    layer.className = "transition-layer exit";
+    window.setTimeout(() => {
+      layer.className = "transition-layer";
+      transitionBusy = false;
+    }, 720);
+  }, 620);
+}
+
+function enterIndex() {
+  transitionTo("index", "RECONSTRUCTING DATABASE", () => {
+    renderIndex();
+    showScreen("index");
+  });
+}
+
+function goHome() {
+  transitionTo("home", "CLOSING ARCHIVE SESSION", () => showScreen("home"));
+}
+
+function renderIndex() {
+  const search = $("#search-input").value.trim().toLowerCase();
+  const category = $("#category-filter").value;
+  const sort = $("#sort-select").value;
+  filteredRecords = collections.map((record, index) => ({ ...record, _originalIndex: index }))
+    .filter(record => {
+      const matchesCategory = category === "all" || record.category === category;
+      const haystack = [record.id, record.name, record.category, record.description, ...(record.tags || [])].join(" ").toLowerCase();
+      return matchesCategory && haystack.includes(search);
+    });
+  if (sort === "name") filteredRecords.sort((a, b) => a.name.localeCompare(b.name));
+  if (sort === "newest") filteredRecords.reverse();
+
+  $("#result-count").textContent = String(filteredRecords.length).padStart(2, "0");
+  const grid = $("#collection-grid");
+  grid.innerHTML = "";
+  $("#empty-state").hidden = filteredRecords.length !== 0;
+
+  filteredRecords.forEach((record, i) => {
+    const card = document.createElement("article");
+    card.className = "record-card";
+    card.style.setProperty("--i", i);
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Open ${record.name}`);
+    const imageMarkup = record.image
+      ? `<img src="${escapeAttribute(record.image)}" alt="" loading="lazy">`
+      : `<div class="placeholder-symbol" aria-hidden="true">O.A.</div>`;
+    card.innerHTML = `
+      <div class="card-image">${imageMarkup}<span class="card-id">${escapeHTML(record.id)}</span><span class="card-corner"></span></div>
+      <div class="card-info"><div class="card-category">${escapeHTML(record.category || "UNCLASSIFIED")}</div>
+      <h3>${escapeHTML(record.name)}</h3><p>${escapeHTML(record.description || "No description has been registered.")}</p><span class="card-arrow"></span></div>`;
+    const open = () => openRecord(record._originalIndex);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
+    grid.appendChild(card);
+  });
+}
+
+function openRecord(originalIndex) {
+  currentRecordIndex = originalIndex;
+  transitionTo("detail", "OPENING RECORD // " + collections[originalIndex].id, () => {
+    renderDetail(originalIndex);
+    showScreen("detail");
+  });
+}
+
+function renderDetail(index) {
+  const record = collections[index];
+  $("#detail-class").textContent = record.category || "UNCLASSIFIED";
+  $("#detail-id").textContent = record.id;
+  $("#detail-title").innerHTML = `${escapeHTML(record.name).replace(/\s+/, "<br>")}<span class="title-period">.</span>`;
+  $("#detail-description").textContent = record.description || "";
+  $("#detail-figure").textContent = String(index + 1).padStart(3, "0");
+  $("#detail-note").textContent = record.note || "No additional remarks.";
+  const image = $("#detail-image");
+  const placeholder = $("#image-placeholder");
+  if (record.image) {
+    image.src = record.image;
+    image.alt = record.name;
+    image.classList.add("visible");
+    placeholder.style.display = "none";
+    image.onerror = () => { image.classList.remove("visible"); placeholder.style.display = "grid"; };
+  } else {
+    image.removeAttribute("src");
+    image.classList.remove("visible");
+    placeholder.style.display = "grid";
+  }
+  $("#detail-tags").innerHTML = (record.tags || []).map(tag => `<span>${escapeHTML(tag)}</span>`).join("");
+  $("#detail-fields").innerHTML = (record.fields || []).map(field => `
+    <div class="field-row"><span>${escapeHTML(field.label)}</span><span>${escapeHTML(field.value)}</span></div>`).join("");
+  $("#prev-button").disabled = index <= 0;
+  $("#next-button").disabled = index >= collections.length - 1;
+}
+
+function moveRecord(direction) {
+  const next = currentRecordIndex + direction;
+  if (next < 0 || next >= collections.length) return;
+  transitionTo("detail", direction > 0 ? "LOADING NEXT RECORD" : "RETRIEVING PREVIOUS RECORD", () => {
+    currentRecordIndex = next;
+    renderDetail(next);
+    showScreen("detail");
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+function escapeAttribute(value) { return escapeHTML(value); }
+
+function populateCategories() {
+  const categories = [...new Set(collections.map(item => item.category).filter(Boolean))].sort();
+  const select = $("#category-filter");
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    select.appendChild(option);
+  });
+}
+
+$("#enter-button").addEventListener("click", enterIndex);
+$("#back-button").addEventListener("click", () => {
+  transitionTo("index", "REASSEMBLING INDEX", () => { renderIndex(); showScreen("index"); });
+});
+$("#prev-button").addEventListener("click", () => moveRecord(-1));
+$("#next-button").addEventListener("click", () => moveRecord(1));
+$("#search-input").addEventListener("input", renderIndex);
+$("#category-filter").addEventListener("change", renderIndex);
+$("#sort-select").addEventListener("change", renderIndex);
+$("#menu-trigger").addEventListener("click", () => {
+  const menu = $("#floating-menu");
+  menu.classList.toggle("open");
+  menu.setAttribute("aria-hidden", String(!menu.classList.contains("open")));
+});
+$("#menu-index").addEventListener("click", () => {
+  if (screens.home.classList.contains("active")) enterIndex();
+  else { $("#floating-menu").classList.remove("open"); showScreen("index"); }
+});
+document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", event => {
+  event.preventDefault();
+  if (!screens.home.classList.contains("active")) goHome();
+  else $("#floating-menu").classList.remove("open");
+}));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") $("#floating-menu").classList.remove("open");
+  if (screens.detail.classList.contains("active")) {
+    if (event.key === "ArrowLeft") moveRecord(-1);
+    if (event.key === "ArrowRight") moveRecord(1);
+  }
+});
+
+populateCategories();
+renderIndex();
